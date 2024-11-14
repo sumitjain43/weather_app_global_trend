@@ -1,0 +1,207 @@
+/* Reset and Base Styles */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Merriweather Sans', sans-serif;
+}
+
+:root {
+  --colorDark1: #112D4E;
+  --colorDark2: #3F72AF;
+  --colorLight1: #DBE2EF;
+  --colorLight2: #F9F7F7;
+  --btnHover: #557BBF;
+  --boxShadow: rgba(14, 21, 100, 0.2);
+}
+
+body {
+  margin: 0;
+  font-family: 'Merriweather Sans', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: rgb(42, 52, 102);
+}
+
+.wrapper {
+  width: 90vw;
+  max-width: 600px;
+  color: var(--colorLight2);
+  background-image: linear-gradient(160deg, var(--colorDark1) 0%, var(--colorDark2) 100%);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 16px var(--boxShadow);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Header */
+h1 {
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 1.75rem;
+  color: var(--colorLight2);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--colorLight1);
+  margin-bottom: 1rem;
+  letter-spacing: 1.5px;
+}
+
+/* Tab Styles */
+.tab-container {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 0.5rem;
+}
+
+.tab {
+  cursor: pointer;
+  font-size: 0.875rem;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.tab.current-tab {
+  background-color: rgba(219, 226, 239, 0.3);
+  border-radius: 5px;
+  box-shadow: 0 4px 8px var(--boxShadow);
+}
+
+/* Button Styles */
+.btn {
+  border: none;
+  border-radius: 5px;
+  color: var(--colorLight2);
+  background-color: var(--colorDark2);
+  padding: 10px 30px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--btnHover);
+}
+
+/* Form Styling */
+.form-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.form-container input {
+  all: unset;
+  width: 100%;
+  padding: 10px 15px;
+  background-color: rgba(219, 226, 239, 0.3);
+  border-radius: 8px;
+  color: var(--colorLight2);
+  transition: outline 0.3s ease;
+}
+
+.form-container input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.form-container input:focus {
+  outline: 2px solid var(--colorLight2);
+}
+
+/* Containers for Weather Info */
+.sub-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grant-location-container,
+.loading-container,
+.user-info-container {
+  display: none;
+}
+
+.grant-location-container.active,
+.loading-container.active,
+.user-info-container.active {
+  display: flex;
+  animation: fadeIn 0.5s ease;
+}
+
+.grant-location-container p:first-of-type,
+.loading-container p {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.loading-container img {
+  margin-bottom: 1rem;
+  animation: spin 1s linear infinite;
+}
+
+/* Weather Info Display */
+.user-info-container p {
+  font-size: 1.25rem;
+  font-weight: 300;
+}
+
+.user-info-container img {
+  width: 80px;
+  height: 80px;
+  margin-top: 1rem;
+}
+
+.temp {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin: 1rem 0;
+}
+
+.parameter-container {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.parameter {
+  width: 30%;
+  background-color: rgba(219, 226, 239, 0.3);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 4px 8px var(--boxShadow);
+}
+
+.parameter img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.5rem;
+}
+
+.parameter p:first-of-type {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.parameter p:last-of-type {
+  font-size: 0.875rem;
+  font-weight: 300;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
